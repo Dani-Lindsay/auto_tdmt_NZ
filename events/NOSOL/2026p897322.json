@@ -1,0 +1,401 @@
+{
+  "status": "no_coherent_solution",
+  "event": {
+    "public_id": "2026p897322",
+    "origin_time": "2026-11-29T00:13:34.840Z",
+    "longitude": 178.68888855,
+    "latitude": -37.970363617,
+    "depth_km": 23.744869232177734,
+    "prelim_mag": 3.9236765554887687,
+    "mag_type": "M",
+    "locality": "30 km east of Ruatoria",
+    "quality": "best",
+    "depth_unc_km": 5.1,
+    "eval_mode": "manual",
+    "eval_status": "confirmed",
+    "depth_type": null
+  },
+  "abort": {
+    "stage": "sweep",
+    "reason": "no station set passes own VR >= 25 with >= 3 sectors at any depth",
+    "best_vr": 0.0,
+    "band": "band_10-50s"
+  },
+  "stations_used": [],
+  "stations_dropped": [
+    {
+      "network": "NZ",
+      "station": "NZ.PUZ.10",
+      "location": "10",
+      "band": "HH",
+      "latitude": -38.071547867,
+      "longitude": 178.257209049,
+      "distance_km": 39.53352519127926,
+      "azimuth": 253.36260273254084,
+      "back_azimuth": 73.62849645636604,
+      "sector": 5,
+      "snr": {
+        "Z": 12.18,
+        "R": 4.78,
+        "T": 1.31
+      },
+      "snr_med": 4.78,
+      "snr_best": 12.18,
+      "window_end_s": 45,
+      "filter_hz": [
+        0.02,
+        0.1
+      ],
+      "peak_x_dist": 0.014543573277082162,
+      "amp_ratio": 0.877,
+      "gf_distance_km": 40,
+      "reason": "aborted: no station set passes own VR >= 25 with >= 3 sectors at any depth"
+    },
+    {
+      "network": "NZ",
+      "station": "NZ.PKGZ.10",
+      "location": "10",
+      "band": "HH",
+      "latitude": -37.8664,
+      "longitude": 178.0805,
+      "distance_km": 54.725748376547216,
+      "azimuth": 281.9856373998674,
+      "back_azimuth": 102.35951782996196,
+      "sector": 6,
+      "snr": {
+        "Z": 9.1,
+        "R": 3.9,
+        "T": 1.87
+      },
+      "snr_med": 3.9,
+      "snr_best": 9.1,
+      "window_end_s": 51,
+      "filter_hz": [
+        0.02,
+        0.1
+      ],
+      "peak_x_dist": 0.016656687409333286,
+      "amp_ratio": 1.005,
+      "gf_distance_km": 55,
+      "reason": "aborted: no station set passes own VR >= 25 with >= 3 sectors at any depth"
+    },
+    {
+      "network": "NZ",
+      "station": "NZ.MXZ.10",
+      "location": "10",
+      "band": "HH",
+      "latitude": -37.562258507,
+      "longitude": 178.306631253,
+      "distance_km": 56.4460067180034,
+      "azimuth": 323.24956532369305,
+      "back_azimuth": 143.48367791478552,
+      "sector": 7,
+      "snr": {
+        "Z": 13.99,
+        "R": 6.21,
+        "T": 6.7
+      },
+      "snr_med": 6.7,
+      "snr_best": 13.99,
+      "window_end_s": 93,
+      "filter_hz": [
+        0.02,
+        0.1
+      ],
+      "peak_x_dist": 0.013799695590727848,
+      "amp_ratio": 0.832,
+      "gf_distance_km": 55,
+      "reason": "aborted: no station set passes own VR >= 25 with >= 3 sectors at any depth"
+    },
+    {
+      "network": "NZ",
+      "station": "NZ.TWGZ.10",
+      "location": "10",
+      "band": "HH",
+      "latitude": -38.1767,
+      "longitude": 177.9804,
+      "distance_km": 66.25056199286996,
+      "azimuth": 249.55726060547502,
+      "back_azimuth": 69.9941700289938,
+      "sector": 5,
+      "snr": {
+        "Z": 13.0,
+        "R": 0.67,
+        "T": 0.78
+      },
+      "snr_med": 0.78,
+      "snr_best": 13.0,
+      "window_end_s": 56,
+      "filter_hz": [
+        0.02,
+        0.1
+      ],
+      "peak_x_dist": 0.01524025499208324,
+      "amp_ratio": 0.919,
+      "gf_distance_km": 65,
+      "reason": "aborted: no station set passes own VR >= 25 with >= 3 sectors at any depth"
+    },
+    {
+      "network": "NZ",
+      "station": "NZ.HAZ.10",
+      "location": "10",
+      "band": "HH",
+      "latitude": -37.7561,
+      "longitude": 177.7826,
+      "distance_km": 83.21922418491269,
+      "azimuth": 286.326605573916,
+      "back_azimuth": 106.88287441435885,
+      "sector": 6,
+      "snr": {
+        "Z": 18.73,
+        "R": 5.32,
+        "T": 1.72
+      },
+      "snr_med": 5.32,
+      "snr_best": 18.73,
+      "window_end_s": 63,
+      "filter_hz": [
+        0.02,
+        0.1
+      ],
+      "peak_x_dist": 0.021965273419552265,
+      "amp_ratio": 1.325,
+      "gf_distance_km": 85,
+      "reason": "aborted: no station set passes own VR >= 25 with >= 3 sectors at any depth"
+    },
+    {
+      "network": "NZ",
+      "station": "NZ.TKGZ.10",
+      "location": "10",
+      "band": "HH",
+      "latitude": -38.4392,
+      "longitude": 177.8485,
+      "distance_km": 90.14560888323746,
+      "azimuth": 234.48016267494873,
+      "back_azimuth": 54.999931265954565,
+      "sector": 5,
+      "snr": {
+        "Z": 20.93,
+        "R": 1.25,
+        "T": 1.47
+      },
+      "snr_med": 1.47,
+      "snr_best": 20.93,
+      "window_end_s": 66,
+      "filter_hz": [
+        0.02,
+        0.1
+      ],
+      "peak_x_dist": 0.017244848109333775,
+      "amp_ratio": 1.04,
+      "gf_distance_km": 90,
+      "reason": "aborted: no station set passes own VR >= 25 with >= 3 sectors at any depth"
+    },
+    {
+      "network": "NZ",
+      "station": "NZ.MWZ.10",
+      "location": "10",
+      "band": "HH",
+      "latitude": -38.334001396,
+      "longitude": 177.527779304,
+      "distance_km": 109.48295240480137,
+      "azimuth": 248.00839311714438,
+      "back_azimuth": 68.72568991862987,
+      "sector": 5,
+      "snr": {
+        "Z": 34.06,
+        "R": 7.62,
+        "T": 5.89
+      },
+      "snr_med": 7.62,
+      "snr_best": 34.06,
+      "window_end_s": 133,
+      "filter_hz": [
+        0.02,
+        0.1
+      ],
+      "peak_x_dist": 0.016577195572136733,
+      "amp_ratio": 1.0,
+      "gf_distance_km": 110,
+      "reason": "aborted: no station set passes own VR >= 25 with >= 3 sectors at any depth"
+    }
+  ],
+  "filter_band_hz": [
+    0.02,
+    0.1
+  ],
+  "chosen_band": "band_10-50s",
+  "quality": {
+    "grade": "X",
+    "passed": false,
+    "checks": {},
+    "warnings": {
+      "no_coherent_solution": true
+    },
+    "n_stations_used": 0,
+    "azimuthal_gap_deg": 360.0
+  },
+  "publish_decision": {
+    "publish": false,
+    "reason_tags": [
+      "no_coherent_solution"
+    ],
+    "reasons": [
+      "no station set passes own VR >= 25 with >= 3 sectors at any depth"
+    ]
+  },
+  "provenance": {
+    "velocity_model": "nz_north_ristau2008",
+    "gf_version": "v1",
+    "selection_version": "v7",
+    "code_commit": "70e7001-dirty",
+    "mttime_version": "1.1.dev0",
+    "obspy_version": "1.5.1",
+    "params": {
+      "geonet": {
+        "minPrelimMag": 3.7,
+        "maxDepthKm": 50.0,
+        "placeholderDepthsKm": [
+          5.0,
+          12.0,
+          33.0
+        ],
+        "bbox": [
+          -50.5,
+          -33.0,
+          164.0,
+          182.5
+        ]
+      },
+      "station": {
+        "minDistKm": 20.0,
+        "maxDistKm": [
+          120.0,
+          180.0,
+          250.0,
+          300.0
+        ],
+        "maxStations": 16,
+        "sectors": 8,
+        "snrMin": 2.0,
+        "snrWindowS": 200.0,
+        "amplitudeMaxRatio": 3.0,
+        "magBreaks": [
+          4.5,
+          5.5
+        ],
+        "periodsSmallS": [
+          [
+            10.0,
+            50.0
+          ]
+        ],
+        "periodsMediumS": [
+          [
+            10.0,
+            50.0
+          ],
+          [
+            20.0,
+            50.0
+          ]
+        ],
+        "periodsLargeS": [
+          [
+            20.0,
+            100.0
+          ],
+          [
+            30.0,
+            100.0
+          ]
+        ],
+        "filterCorners": 3,
+        "groupVelKms": 2.5,
+        "windowTailS": [
+          30.0,
+          40.0,
+          60.0
+        ],
+        "windowMinS": 60.0,
+        "maxWindowS": 200.0,
+        "windowExtendMaxS": 60.0
+      },
+      "invert": {
+        "depthWindowKm": 30.0,
+        "depthUncPct": 10.0,
+        "degree": 5,
+        "weight": "distance",
+        "components": "ZRT",
+        "correlate": 1,
+        "stationVRDrop": 0.0,
+        "stationVRFloor": 25.0,
+        "maxTimeShiftS": 8.0,
+        "maxRounds": 8,
+        "maxDropPerRound": 3,
+        "minStations": 3,
+        "jackknife": 1,
+        "selection": "sweep",
+        "sweepShiftMaxS": 8.0,
+        "sweepMinStations": 4,
+        "sweepMinSectors": 4,
+        "sweepTopSets": 60,
+        "sweepVRTolerance": 3.0,
+        "depthRule": "maxdc",
+        "depthVRTolerance": 5.0,
+        "gradeA_VR": [
+          999.0,
+          60.0,
+          60.0,
+          50.0
+        ],
+        "gradeB_VR": [
+          70.0,
+          40.0,
+          40.0,
+          30.0
+        ],
+        "gradeC_VR": [
+          20.0,
+          20.0,
+          15.0,
+          15.0
+        ],
+        "dcMinPublish": 60.0,
+        "jackknifeMaxDeg": 25.0
+      },
+      "forward": {
+        "shearModulusPa": 30000000000.0,
+        "poissonRatio": 0.25,
+        "wcLength": [
+          -2.44,
+          0.59
+        ],
+        "wcWidth": [
+          -1.01,
+          0.32
+        ],
+        "gridHalfwidthKm": "auto",
+        "gridPoints": 120
+      },
+      "publish": {
+        "minGrade": "B",
+        "minMw": 5.0,
+        "minDisplacementM": 0.01,
+        "maxPerDay": 3,
+        "aftershockRadiusKm": 75.0,
+        "aftershockWindowDays": 14.0,
+        "aftershockMwMargin": 0.5
+      }
+    },
+    "params_file": "/home/runner/work/auto_tdmt_NZ/auto_tdmt_NZ/auto_tdmt.cfg",
+    "preferred_rule": "maximum VR over the depth grid (mttime argmax)"
+  },
+  "band_search": {
+    "band_10-50s": {
+      "status": "no_coherent_solution",
+      "stage": "sweep",
+      "best_vr": 0.0
+    }
+  }
+}
