@@ -3233,3 +3233,6 @@ PublicID,Date,Latitude,Longitude,GeoNet_M,GeoNet_depth,Outcome,Stage,Reason,Best
 2026p896420,2026-11-28T16:12:40.861Z,-44.094249725,171.238464355,1.9181309514574627,5.0,not_attempted,processing floor,prelim M1.9 < 3.7,,
 2026p897322,2026-11-29T00:13:34.840Z,-37.9704,178.6889,3.92,23.7,no_coherent_solution,sweep,no station set passes own VR >= 25 with >= 3 sectors at any depth,0.0,v7
 2026p897331,2026-11-29T00:18:12.562Z,-37.938358307,178.694274902,3.2840637136683624,24.98029136657715,not_attempted,processing floor,prelim M3.3 < 3.7,,
+2026p897860,2026-11-29T04:59:50.890Z,-41.81312561,172.66317749,4.799976312885599,70.7389907836914,not_attempted,processing floor,depth 70.739 km > 50 km (below GF library; no surface displacement possible),,
+2026p898297,2026-11-29T08:53:08.060Z,-37.932853699,178.692352295,3.5255866672282674,23.45332908630371,not_attempted,processing floor,prelim M3.5 < 3.7,,
+2026p898301,2026-11-29T08:55:02.266Z,-40.881622314,175.709823608,2.5346905808882614,20.684284210205078,not_attempted,processing floor,prelim M2.5 < 3.7,,
