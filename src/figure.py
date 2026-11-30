@@ -188,7 +188,7 @@ def make_share_figure(
             u_plot = np.ma.masked_where(np.abs(u_cm) < 0.02 * vmax, u_cm)
             axi = map_style.geo_axes(
                 fig, [0.275 + 0.23 * i, row_y[row], 0.21, panel_h],
-                model_region, labels=(i == 0),
+                model_region, labels=(i == 0), coast="full",
             )
             n_gnss = map_style.draw_context(
                 axi, model_region, ccrs, gnss_labels=(i == 0))
