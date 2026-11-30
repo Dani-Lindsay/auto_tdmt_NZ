@@ -43,7 +43,7 @@ STATE_FILE = REPO_DIR / "events" / "index.json"
 #   selection-v4  the four-pass funnel       (git tag)
 #   v5            the published-rules version (Clinton loop, INGV grades)
 # ---------------------------------------------------------------------------
-SELECTION_VERSION = "v7"
+SELECTION_VERSION = "v8"
 
 
 def code_version() -> str:
@@ -213,13 +213,26 @@ def sector(azimuth: float) -> int:
 # window then overran the record and mttime could only place it at the
 # start, a forced -29/-30 s shift; 160 of 198 archived stations with
 # windows >= 195 s sat there. Selection study, 2026-09-29.)
+# Selection v8 (2026-11-30) lets a station's shift reach T0 + r = +-24 s
+# (sweepT0MaxS + sweepResidualMaxS), so the record is extended past
+# origin+200 s by the extra positive room; the fitted-window cap stays at
+# v7's 193 samples (set by the v7 record, origin+200 s) so v8 fits the same
+# data windows.
 DT = 1.0  # s
 GF_NPTS = 256
 TIME_BEFORE_S = 30
-TIME_AFTER_S = 200
-RECORD_NPTS = int(round((TIME_BEFORE_S + TIME_AFTER_S) / DT)) + 1
+_V7_TIME_AFTER_S = 200
 INV_NPTS = int(min(TIME_BEFORE_S + P.station.maxWindowS,
-                   RECORD_NPTS - TIME_BEFORE_S - P.invert.maxTimeShiftS / DT))
+                   (TIME_BEFORE_S + _V7_TIME_AFTER_S) / DT + 1
+                   - TIME_BEFORE_S - P.invert.maxTimeShiftS / DT))
+MAX_SHIFT_S = max(P.invert.maxTimeShiftS, P.invert.sweepShiftMaxS,
+                  (P.invert.sweepT0MaxS + P.invert.sweepResidualMaxS)
+                  if P.invert.depthShiftRule == "common" else 0.0)
+TIME_AFTER_S = int(_V7_TIME_AFTER_S + max(0.0, MAX_SHIFT_S - P.invert.maxTimeShiftS))
+RECORD_NPTS = int(round((TIME_BEFORE_S + TIME_AFTER_S) / DT)) + 1
+assert TIME_BEFORE_S >= MAX_SHIFT_S / DT and \
+    TIME_BEFORE_S + MAX_SHIFT_S / DT + INV_NPTS <= RECORD_NPTS, (
+    "the record cannot hold the fitted window at the largest time shift")
 assert INV_NPTS <= GF_NPTS, (
     f"station.maxWindowS {P.station.maxWindowS:g} s exceeds the Green's "
     f"functions ({GF_NPTS - TIME_BEFORE_S} s after origin)")

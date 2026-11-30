@@ -281,7 +281,11 @@ def fetch_and_process(
         wf_cache = _cache_dir(event.public_id) / f"{sid}.{row['band']}.mseed"
         try:
             st = read(str(wf_cache)) if wf_cache.exists() else None
-            if st is None or st[0].stats.starttime > origin - pre_s + 5:
+            # refetch a cached file that starts too late or (v8: longer
+            # record) ends before the record plus its processing padding
+            if st is None or st[0].stats.starttime > origin - pre_s + 5 or \
+                    min(tr.stats.endtime for tr in st) < \
+                    origin + config.TIME_AFTER_S + config.TIME_BEFORE_S - 5:
                 st = client.get_waveforms(
                     network=row["network"], station=row["station"],
                     location=row["location"], channel=f"{row['band']}?",

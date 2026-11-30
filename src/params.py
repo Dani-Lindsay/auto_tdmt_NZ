@@ -77,8 +77,16 @@ DEFAULTS: dict[str, dict[str, object]] = {
         "sweepMinSectors": 4,
         "sweepTopSets": 60,
         "sweepVRTolerance": 3.0,
-        "depthRule": "maxdc",
+        "depthRule": "maxvr_guarded",
         "depthVRTolerance": 5.0,
+        # selection v8 (2026-11-30 depth/shift review): shifts re-fitted at
+        # EVERY depth as event-wide T0 + per-station residual
+        "depthShiftRule": "common",
+        "sweepT0MaxS": 20.0,
+        "sweepResidualMaxS": 4.0,
+        "depthSpikeVR": 3.0,
+        "depthClassKm": [10.0, 25.0],
+        "mechStableDeg": 25.0,
         # INGV grade table, columns = N stations 3 | 4 | 5-8 | >8
         "gradeA_VR": [999.0, 60.0, 60.0, 50.0],
         "gradeB_VR": [70.0, 40.0, 40.0, 30.0],

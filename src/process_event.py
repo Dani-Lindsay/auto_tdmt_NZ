@@ -99,6 +99,17 @@ def process_band(event, band: tuple[float, float], band_dir: Path,
         if shifts is not None:
             solution["depth_pick_flags"]["preferred_rule"] = rounds[0]["depth_rule"]
             solution["time_shifts_s"] = shifts
+        if rounds and rounds[0].get("depth_v8"):
+            # selection v8: the F-test depth range replaces the 10%-of-VR band
+            v8 = rounds[0]["depth_v8"]
+            solution["depth_v8"] = v8
+            solution["time_shifts_by_depth_s"] = rounds[0]["shifts_by_depth_s"]
+            lo, hi = v8["range"]["range_km"]
+            solution["depth_pick_flags"].update(
+                depth_range_km=[lo, hi], plateau_km=round(hi - lo, 1),
+                depth_class=v8["range"]["class"],
+                depth_unconstrained=v8["range"]["class"] == "unresolved",
+                depth_range_rule="misfit within the 95% F-test tolerance, one datum per trace")
         jk = invert.jackknife(event, used, solution["preferred"]["depth_km"],
                               band_dir, green_dir,
                               solution["preferred"]["plane1"], shifts=shifts)
