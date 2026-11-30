@@ -1,0 +1,36 @@
+[auto-MT NZ] Mw 4.7 35 km north-east of Milford Sound (2026p900880), depth 5 km
+
+Automated regional moment tensor solution — PRELIMINARY
+
+Event: 2026p900880  2026-11-30T07:48:58.950Z
+Triggered from the GeoNet rapid earthquake solution; origin time, location, preliminary magnitude and initial depth are GeoNet's (geonet.org.nz).
+Location: 35 km north-east of Milford Sound (-44.459, 168.302)
+GeoNet preliminary magnitude: M 5.1
+
+Mw: 4.67
+Centroid depth: 5 km (GeoNet initial: 5 km)
+Depth constraint: Mechanism stable, depth 3.5-8 km (resolved)
+  (depth range = depths fitting as well as the best within a 95% F test, one datum per trace; mechanism stable = every depth in that range within 25 deg of this mechanism)
+Variance reduction: 87%  |  DC 74% / CLVD 26%
+Filter band: 10-50 s  |  Velocity model: nz_south_ristau2008
+Nodal plane 1 (strike/dip/rake): 178/72/-10
+Nodal plane 2 (strike/dip/rake): 272/80/-162
+Stations used: 8  |  Azimuthal gap: 212 deg  |  Quality grade: A
+
+Stability (leave-one-out jackknife, n=8): Mw +/-0.006  |  DC 74 +/-5.3%  |  mechanism rotation <= 4.1 deg
+
+LIMITATIONS: deviatoric-only inversion (no isotropic component) - these mechanisms must not be interpreted in volcanic or geothermal settings, where real isotropic components are forced into DC/CLVD. Large misfit (low VR or grade C-D) indicates the automated result is unreliable and additional processing is required.
+
+Predicted peak surface displacement 0.16 cm — no detectable surface deformation expected.
+
+NISAR passes over the epicentre (last = latest granule in NASA CMR):
+  track 044 D: last 2026-10-15 06:39Z, next ~2026-12-02 06:39Z; expected but not in CMR: 2026-10-27, 2026-11-08, 2026-11-20
+  track 152 A: last 2026-10-10 18:52Z, next ~2026-12-09 18:52Z; expected but not in CMR: 2026-10-22, 2026-11-03, 2026-11-15, 2026-11-27
+
+--
+Automated solution (mttime 1.1.dev0, model nz_south_ristau2008, GF v1). Not reviewed by a human.
+
+This workflow was compiled with Claude (Anthropic) assistance.
+Credits: inversion by mttime, A. Chiang, LLNL (github.com/LLNL/mttime); Green's functions by Computer Programs in Seismology, R. B. Herrmann (rbherrmann.github.io/ComputerProgramsSeismology); waveform processing with ObsPy (obspy.org); waveforms and metadata from GeoNet / Earth Sciences New Zealand (geonet.org.nz, CC BY 3.0 NZ); velocity models from Ristau (2008), SRL 79(3); deformation modelling after Okada (1992) via okada4py, R. Jolivet (github.com/jolivetr/okada4py); fault dimensions from Wells & Coppersmith (1994); active faults from the NZ Active Faults Database, GNS Science (data.gns.cri.nz/af); GNSS marks from GeoNet delta (github.com/GeoNet/delta); NISAR timing from NASA CMR (cmr.earthdata.nasa.gov); colour maps by F. Crameri (fabiocrameri.ch/colourmaps).
+
+Solutions archive: github.com/Dani-Lindsay/auto_tdmt_NZ
