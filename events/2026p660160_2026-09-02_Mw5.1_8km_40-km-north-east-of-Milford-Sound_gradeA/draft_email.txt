@@ -1,4 +1,4 @@
-[auto-MT NZ] Mw 5.1 40 km north-east of Milford Sound (2026p660160), depth 7 km
+[auto-MT NZ] Mw 5.1 40 km north-east of Milford Sound (2026p660160), depth 8 km
 
 Automated regional moment tensor solution — PRELIMINARY
 
@@ -7,24 +7,25 @@ Triggered from the GeoNet rapid earthquake solution; origin time, location, prel
 Location: 40 km north-east of Milford Sound (-44.441, 168.321)
 GeoNet preliminary magnitude: M 5.3
 
-Mw: 5.12
-Centroid depth: 7 km (GeoNet initial: 5 km)
-Variance reduction: 89%  |  DC 79% / CLVD 21%
+Mw: 5.11
+Centroid depth: 8 km (GeoNet initial: 5 km)
+Depth constraint: Mechanism stable, depth 7-9 km (resolved)
+  (depth range = depths fitting as well as the best within a 95% F test, one datum per trace; mechanism stable = every depth in that range within 25 deg of this mechanism)
+Variance reduction: 89%  |  DC 69% / CLVD 31%
 Filter band: 10-50 s  |  Velocity model: nz_south_ristau2008
-Nodal plane 1 (strike/dip/rake): 15/48/63
-Nodal plane 2 (strike/dip/rake): 232/49/117
+Nodal plane 1 (strike/dip/rake): 12/49/58
+Nodal plane 2 (strike/dip/rake): 235/50/121
 Stations used: 6  |  Azimuthal gap: 172 deg  |  Quality grade: A
 
-Stability (leave-one-out jackknife, n=6): Mw +/-0.007  |  DC 79 +/-4.5%  |  mechanism rotation <= 2.2 deg
+Stability (leave-one-out jackknife, n=6): Mw +/-0.007  |  DC 69 +/-6.0%  |  mechanism rotation <= 3.5 deg
 
 LIMITATIONS: deviatoric-only inversion (no isotropic component) - these mechanisms must not be interpreted in volcanic or geothermal settings, where real isotropic components are forced into DC/CLVD. Large misfit (low VR or grade C-D) indicates the automated result is unreliable and additional processing is required.
 
-Predicted peak surface displacement 0.82 cm — no detectable surface deformation expected.
-Depth trade-off: the preferred depth is the maximum %DC on the VR plateau; at the maximum-VR depth (8 km, VR 89%, DC 69%, Mw 5.11) the predicted peak displacement is 0.60 cm (figure *_stations_displacement_field_maxVR.jpg).
+Predicted peak surface displacement 0.60 cm — no detectable surface deformation expected.
 
 NISAR passes over the epicentre (last = latest granule in NASA CMR):
-  track 044 D: last 2026-10-15 06:39Z, next ~2026-11-20 06:39Z; expected but not in CMR: 2026-10-27, 2026-11-08
-  track 152 A: last 2026-10-10 18:52Z, next ~2026-11-27 18:52Z; expected but not in CMR: 2026-10-22, 2026-11-03, 2026-11-15
+  track 044 D: last 2026-10-15 06:39Z, next ~2026-12-02 06:39Z; expected but not in CMR: 2026-10-27, 2026-11-08, 2026-11-20
+  track 152 A: last 2026-10-10 18:52Z, next ~2026-12-09 18:52Z; expected but not in CMR: 2026-10-22, 2026-11-03, 2026-11-15, 2026-11-27
 
 --
 Automated solution (mttime 1.1.dev0, model nz_south_ristau2008, GF v1). Not reviewed by a human.
