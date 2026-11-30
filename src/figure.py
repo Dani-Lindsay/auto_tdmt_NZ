@@ -267,7 +267,7 @@ def make_share_figure(
     v8 = solution.get("depth_v8")
     if v8:
         lo, hi = v8["range"]["range_km"]
-        text = (f"Mechanism {'stable' if v8['mechanism']['stable'] else 'UNSTABLE'} over depth, "
+        text = (f"Mechanism {'stable' if v8['mechanism']['stable'] else 'UNSTABLE'}, "
                 f"depth {lo:g}-{hi:g} km ({v8['range']['class']})"
                 + (f"\nTime shift flagged: {', '.join(v8['t0']['flags'])}" if v8["t0"]["flags"] else "")
                 + "\n" + text)
