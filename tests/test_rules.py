@@ -62,10 +62,12 @@ def test_fitted_window_leaves_room_to_shift_both_ways():
     # the window starts at ts = TIME_BEFORE_S; mttime must be able to slide
     # it by maxTimeShiftS either way inside the record (a window that fills
     # the record forces a -29/-30 s shift: the 2026-09-29 selection study)
+    # v8: the room must hold the largest T0 + r shift (+-24 s), with the
+    # fitted window kept at v7's 193 samples
     room = config.RECORD_NPTS - (config.TIME_BEFORE_S + config.INV_NPTS)
-    assert room >= P.invert.maxTimeShiftS / config.DT
-    assert config.TIME_BEFORE_S >= P.invert.maxTimeShiftS / config.DT
-    assert config.RECORD_NPTS == 231 and config.INV_NPTS == 193
+    assert room >= config.MAX_SHIFT_S / config.DT >= P.invert.maxTimeShiftS / config.DT
+    assert config.TIME_BEFORE_S >= config.MAX_SHIFT_S / config.DT
+    assert config.RECORD_NPTS == 247 and config.INV_NPTS == 193 and config.TIME_AFTER_S == 216
 
 
 # --- task 2: selection ------------------------------------------------------

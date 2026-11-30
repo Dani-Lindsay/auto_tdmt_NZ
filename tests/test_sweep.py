@@ -61,4 +61,4 @@ def test_sweep_parameters_exist():
     assert P.invert.selection in ("sweep", "clinton")
     assert P.invert.sweepMinStations >= P.invert.minStations
     assert 0 < P.invert.sweepVRTolerance <= P.invert.depthVRTolerance
-    assert config.SELECTION_VERSION == "v7"
+    assert config.SELECTION_VERSION == "v8"

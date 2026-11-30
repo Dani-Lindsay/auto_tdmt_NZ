@@ -58,23 +58,88 @@ def square_region(region: list) -> list:
     return [lon0, lon1, lat0, lat1]
 
 
-def geo_axes(fig, rect, region, labels=True, grid=True, label_size=9):
+def _gshhg_full(ax, region) -> None:
+    """Land, lakes and shorelines from the full-resolution GSHHG database
+    (Wessel & Smith 1996) that ships with GMT in the pixi env
+    (gshhg-gmt/binned_GSHHS_f.nc), cut to ``region`` with PyGMT. Natural
+    Earth 1:10M has km-scale vertices that read as jagged straight segments
+    in a zoomed (tens of km) panel; GSHHG full resolution is ~100 m."""
+    import os
+    import tempfile
+
+    import cartopy.crs as ccrs
+    import pygmt
+    from matplotlib.colors import ListedColormap
+    from pygmt.clib import Session
+
+    w, e, s, n = region
+    pad = 0.05 * max(e - w, n - s)
+    w, e, s, n = w - pad, e + pad, s - pad, n + pad
+    # GMT needs the region to be a whole number of grid steps: snap outward
+    inc = float(f"{(e - w) / 800.0:.1g}")
+    w, s = np.floor(w / inc) * inc, np.floor(s / inc) * inc
+    e, n = np.ceil(e / inc) * inc, np.ceil(n / inc) * inc
+    w, e, s, n = (round(float(v), 10) for v in (w, e, s, n))
+    pc = ccrs.PlateCarree()
+
+    # land fill: GMT land mask (ocean 0, land 1, lake 0, island-in-lake 1, pond 0)
+    mask = pygmt.grdlandmask(region=[w, e, s, n], spacing=inc,
+                             resolution="f", mask_values=[0, 1, 0, 1, 0])
+    ax.pcolormesh(mask.lon.values, mask.lat.values, mask.values,
+                  cmap=ListedColormap(["#ffffff", "0.85"]), vmin=0, vmax=1,
+                  shading="nearest", transform=pc, zorder=0, rasterized=True)
+
+    # shorelines: level 1 = coast, 2-4 = lake / island-in-lake / pond shores
+    with tempfile.TemporaryDirectory() as d:
+        out = os.path.join(d, "shore.txt")
+        with Session() as lib:
+            lib.call_module("coast", f"-R{w}/{e}/{s}/{n} -Df -W -M ->{out}")
+        segs, level, pts = [], 1, []
+        with open(out) as fh:
+            for line in fh:
+                if line.startswith(">"):
+                    if pts:
+                        segs.append((level, np.array(pts)))
+                    pts = []
+                    level = int(line.rsplit("Level", 1)[1]) if "Level" in line else 1
+                elif line.strip():
+                    pts.append([float(v) for v in line.split()[:2]])
+        if pts:
+            segs.append((level, np.array(pts)))
+    for level, xy in segs:
+        if level == 1:
+            ax.plot(xy[:, 0], xy[:, 1], color="0.15", linewidth=0.6,
+                    transform=pc, zorder=2)
+        else:
+            ax.plot(xy[:, 0], xy[:, 1], color="0.25", linewidth=0.3,
+                    transform=pc, zorder=1)
+
+
+def geo_axes(fig, rect, region, labels=True, grid=True, label_size=9,
+             coast="naturalearth"):
     """Cartopy Mercator axes at an explicit figure rect [x, y, w, h]
-    (manual placement: cartopy's fixed aspect fights layout engines)."""
+    (manual placement: cartopy's fixed aspect fights layout engines).
+    coast="naturalearth" draws Natural Earth 1:10M (fine for regional
+    maps); coast="full" draws full-resolution GSHHG for zoomed panels."""
     import cartopy.crs as ccrs
     import cartopy.feature as cfeature
 
+    assert coast in ("naturalearth", "full"), f"unknown coast option {coast!r}"
     proj = ccrs.Mercator(central_longitude=0.5 * (region[0] + region[1]))
     ax = fig.add_axes(rect, projection=proj)
     ax.set_extent(region, crs=ccrs.PlateCarree())
-    ax.add_feature(cfeature.OCEAN.with_scale("10m"), facecolor="#ffffff",
-                   zorder=0)
-    ax.add_feature(cfeature.LAND.with_scale("10m"), facecolor="0.85",
-                   zorder=0)
-    ax.add_feature(cfeature.LAKES.with_scale("10m"), facecolor="#ffffff",
-                   edgecolor="0.25", linewidth=0.3, zorder=1)
-    ax.add_feature(cfeature.COASTLINE.with_scale("10m"), linewidth=0.6,
-                   edgecolor="0.15", zorder=2)
+    if coast == "full":
+        ax.set_facecolor("#ffffff")
+        _gshhg_full(ax, region)
+    else:
+        ax.add_feature(cfeature.OCEAN.with_scale("10m"), facecolor="#ffffff",
+                       zorder=0)
+        ax.add_feature(cfeature.LAND.with_scale("10m"), facecolor="0.85",
+                       zorder=0)
+        ax.add_feature(cfeature.LAKES.with_scale("10m"), facecolor="#ffffff",
+                       edgecolor="0.25", linewidth=0.3, zorder=1)
+        ax.add_feature(cfeature.COASTLINE.with_scale("10m"), linewidth=0.6,
+                       edgecolor="0.15", zorder=2)
     gl = ax.gridlines(draw_labels=labels, linewidth=0.3 if grid else 0.0,
                       color="0.7", alpha=0.6 if grid else 0.0,
                       linestyle="--")

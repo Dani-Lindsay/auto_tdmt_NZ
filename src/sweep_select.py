@@ -22,6 +22,17 @@ What the 2026-11-17 Arthur's Pass review (2026p866048) taught, now automated:
    flat over 10+ km for shallow events while %DC peaks sharply.
 5. The leave-one-out jackknife keeps the shifts (invert.jackknife(shifts=)).
 
+Selection v8 (depth/shift review, D. Lindsay 2026-11-30; depthShiftRule
+common): steps 1-3 are unchanged, so the station set is v7's. Step 4 then
+re-fits the set's time shifts at EVERY depth as one event-wide shift T0
+(-sweepT0MaxS..+sweepT0MaxS) plus a per-station residual
+|r| <= sweepResidualMaxS (_common_scan), and the depth rules of
+depth_rules.py apply (maximum VR with the isolated-spike guard, F-test depth
+range and class, mechanism stability over the range, cycle-skip flags on
+VR(T0)). v7 froze the choice depth's shifts at every depth, and the 8 s cap
+clipped the T0 of offshore events (2026p896580 needs about -15 s). The final
+mttime run is then one run per depth with that depth's shifts.
+
 Cost: pool <= 16 stations -> <= 65k sets x 24 depths vectorised, then
 sweepTopSets refinements per depth: ~1-3 min per band on a laptop.
 """
@@ -34,15 +45,31 @@ from pathlib import Path
 import numpy as np
 
 import config
+import depth_rules
 import subsets
 from config import P
 from geonet import Event
 from invert import NoCoherentSolution, run_inversion, station_id, station_reads, write_mtinv
 
 
+def _common() -> bool:
+    assert P.invert.depthShiftRule in ("common", "frozen"), P.invert.depthShiftRule
+    return P.invert.depthShiftRule == "common"
+
+
 def _shift_grid() -> list[int]:
-    s = int(round(P.invert.sweepShiftMaxS / config.DT))
+    """Shifts (samples) for which blocks are built: the v7 grid, widened to
+    T0 +- r under depthShiftRule common."""
+    s = config.MAX_SHIFT_S if _common() else P.invert.sweepShiftMaxS
+    s = int(round(s / config.DT))
     return list(range(-s, s + 1))
+
+
+def _v7_index_range(shifts: list[int]) -> tuple[int, int]:
+    """Index range of the v7 shift grid (-sweepShiftMaxS..+) inside ``shifts``:
+    the station-set choice (stages A and B) always uses the v7 grid."""
+    s = int(round(P.invert.sweepShiftMaxS / config.DT))
+    return shifts.index(-s), shifts.index(s)
 
 
 def _tensor(inv, a, depth: float):
@@ -92,25 +119,31 @@ class _Blocks:
         return vr, own, a
 
     def at_auto(self) -> subsets.Blocks:
-        """A plain Blocks object with every station at its mttime shift (stage A)."""
+        """A plain Blocks object with every station at its mttime shift (stage A),
+        clipped to the v7 grid."""
         n = len(self.auto)
-        si = np.array([self.shifts.index(int(np.clip(s, self.shifts[0], self.shifts[-1]))) for s in self.auto])
+        s7 = int(round(P.invert.sweepShiftMaxS / config.DT))
+        si = np.array([self.shifts.index(int(np.clip(s, -s7, s7))) for s in self.auto])
         ar = np.arange(n)
         return subsets.Blocks(self.depth, [str(i) for i in ar], self.A[si, ar], self.b[si, ar], self.c[si, ar],
                               self.U[si, ar], self.u[si, ar], self.e[si, ar], si)
 
 
 def _refine(blk: _Blocks, sta_idx: list[int], sh: list[int], floor: float, passes: int = 4):
-    """Coordinate descent on each station's shift index; objective VR, every own VR >= floor."""
+    """Coordinate descent on each station's shift index over the v7 grid;
+    objective VR, every own VR >= floor."""
     sh = list(sh)
+    i0, i1 = _v7_index_range(blk.shifts)
+    allowed = list(range(i0, i1 + 1))
     for _ in range(passes):
         changed = False
         for j in range(len(sta_idx)):
-            grid = np.array([[*sh[:j], g, *sh[j + 1:]] for g in range(len(blk.shifts))])
+            grid = np.array([[*sh[:j], g, *sh[j + 1:]] for g in allowed])
             vr, own, _ = blk.solve(sta_idx, grid)
             vr = np.where(own.min(axis=1) >= floor, vr, -np.inf)
-            g = int(np.argmax(vr))
-            if np.isfinite(vr[g]) and g != sh[j]:
+            jb = int(np.argmax(vr))
+            g = allowed[jb]
+            if np.isfinite(vr[jb]) and g != sh[j]:
                 sh[j] = g; changed = True
         if not changed:
             break
@@ -118,11 +151,61 @@ def _refine(blk: _Blocks, sta_idx: list[int], sh: list[int], floor: float, passe
     return sh, float(vr[0]), own[0], a[0]
 
 
-def pick_depth(profile: list[dict]) -> tuple[float, str]:
+def _common_scan(blk: _Blocks, sta_idx: list[int], T0s: list[int], R: int):
+    """VR(T0) at one depth for an event-wide shift T0 (samples): for each T0 the
+    best per-station residuals |r| <= R by coordinate descent on VR, continued
+    from the neighbouring T0 in both directions (plain descent from r = 0 sticks
+    up to 54 VR low on the flanks; the continued descent matches the exhaustive
+    search to within 0.94 VR at the best T0 on all 595 event-depths of the
+    top-20 test, top20/descent_check.py). Returns (vr (nT,), shift indices)."""
+    off = blk.shifts[0]
+    k = len(sta_idx)
+    vr = np.full(len(T0s), -np.inf)
+    best: list[list[int] | None] = [None] * len(T0s)
+
+    def descend(T0, seed):
+        lo, hi = T0 - R - off, T0 + R - off
+        assert lo >= 0 and hi < len(blk.shifts), "T0 +- r outside the block grid"
+        allowed = list(range(lo, hi + 1))
+        sh = [int(np.clip(x, lo, hi)) for x in seed]
+        for _ in range(10):
+            changed = False
+            for j in range(k):
+                grid = np.array([[*sh[:j], g, *sh[j + 1:]] for g in allowed])
+                v, _, _ = blk.solve(sta_idx, grid)
+                g = allowed[int(np.argmax(v))]
+                if g != sh[j]:
+                    sh[j] = g; changed = True
+            if not changed:
+                break
+        return float(blk.solve(sta_idx, np.array([sh]))[0][0]), sh
+
+    for order in (range(len(T0s)), range(len(T0s) - 1, -1, -1)):
+        prev = None
+        for j in order:
+            seeds = [[T0s[j] - off] * k]
+            if prev is not None:
+                seeds.append(prev)
+            if best[j] is not None:
+                seeds.append(best[j])
+            for sd in seeds:
+                v, sh = descend(T0s[j], sd)
+                if v > vr[j]:
+                    vr[j], best[j] = v, sh
+            prev = best[j]
+    return vr, best
+
+
+def pick_depth(profile: list[dict], rule: str | None = None) -> tuple[float, str]:
     """depthRule maxdc: the highest %DC among depths within depthVRTolerance VR
-    points of the VR maximum (plateau); maxvr: mttime's argmax VR."""
+    points of the VR maximum (plateau); maxvr: mttime's argmax VR;
+    maxvr_guarded: depth_rules.pick_depth (maximum VR, isolated-spike guard)."""
+    rule = rule or P.invert.depthRule
     best_vr = max(r["vr"] for r in profile)
-    if P.invert.depthRule == "maxvr":
+    if rule == "maxvr_guarded":
+        pk = depth_rules.pick_depth(profile)
+        return pk["depth_km"], pk["rule"]
+    if rule == "maxvr":
         z = max(profile, key=lambda r: r["vr"])["depth_km"]
         return z, "maximum VR"
     plateau = [r for r in profile if r["vr"] >= best_vr - P.invert.depthVRTolerance]
@@ -193,7 +276,8 @@ def select(event: Event, pool: list[dict], depths: list[float], band_dir: Path, 
             blk = blocks[depth]
             for vr0, mask in stage_a[depth]:
                 idx = [int(i) for i in np.flatnonzero(mask)]
-                sh0 = [shifts.index(int(np.clip(blk.auto[i], shifts[0], shifts[-1]))) for i in idx]
+                s7 = int(round(P.invert.sweepShiftMaxS / config.DT))      # v7 grid
+                sh0 = [shifts.index(int(np.clip(blk.auto[i], -s7, s7))) for i in idx]
                 sh, vr, own, a = _refine(blk, idx, sh0, floor)
                 cands.append(dict(depth=depth, idx=idx, sh=sh, vr=vr, nsec=int((onehot[idx].sum(0) > 0).sum()),
                                   n=len(idx), own=own))
@@ -210,7 +294,9 @@ def select(event: Event, pool: list[dict], depths: list[float], band_dir: Path, 
                 vr, own, a = blk.solve(c["idx"], np.array([c["sh"]]))
                 pdc, mw, fps = _tensor(inv, a[0], depth)
                 profile.append(dict(depth_km=depth, vr=float(vr[0]), pdc=pdc, mw=mw))
-            z, rule = pick_depth(profile)
+            # v8 (common): the SET is chosen exactly as v7 did, on the frozen-
+            # shift curve with the v7 depth rule; depths are re-picked below
+            z, rule = pick_depth(profile, "maxdc" if _common() else None)
             dc_at_z = next(r["pdc"] for r in profile if r["depth_km"] == z)
             if chosen is None:
                 chosen = (c, profile, z, rule)
@@ -221,12 +307,39 @@ def select(event: Event, pool: list[dict], depths: list[float], band_dir: Path, 
         used = [rows[i] for i in c["idx"]]
         shift_s = {station_id(rows[i]): shifts[g] * config.DT for i, g in zip(c["idx"], c["sh"])}
         print(f"sweep: chosen {len(used)} stations / {c['nsec']} sectors at {c['depth']:g} km "
-              f"(VR {c['vr']:.1f} of max {vr_max:.1f}); preferred depth {z_pref:g} km by {rule}")
+              f"(VR {c['vr']:.1f} of max {vr_max:.1f}); v7 depth {z_pref:g} km by {rule}")
         print("  shifts: " + " ".join(f"{k.split('.')[1]}{v:+.0f}" for k, v in shift_s.items()))
 
-        # ---- the real mttime run of the chosen set, every depth, shifts fixed --
-        inv_final = run_inversion(write_mtinv(event, used, depths, band_dir, green_dir,
-                                              correlate=False, shifts=shift_s))
+        v8 = None
+        sh_by_depth = {d: list(c["sh"]) for d in depths}
+        if _common():
+            v8, sh_by_depth, profile = _depth_v8(inv, blocks, depths, c["idx"], rows, shifts)
+            z_pref, rule = v8["pick"]["depth_km"], v8["pick"]["rule"]
+            shift_s = {station_id(rows[i]): shifts[g] * config.DT
+                       for i, g in zip(c["idx"], sh_by_depth[z_pref])}
+            print(f"sweep v8: depth {z_pref:g} km by {rule}; {v8['statement']}")
+            print("  shifts at that depth: " + " ".join(f"{k.split('.')[1]}{v:+.0f}" for k, v in shift_s.items()))
+
+        # ---- the real mttime run of the chosen set, every depth ---------------
+        if v8 is None:                                       # v7: shifts fixed over depth
+            inv_final = run_inversion(write_mtinv(event, used, depths, band_dir, green_dir,
+                                                  correlate=False, shifts=shift_s))
+        else:                                                # v8: each depth its own shifts
+            tensors = []
+            for depth in depths:
+                sd = {station_id(rows[i]): shifts[g] * config.DT
+                      for i, g in zip(c["idx"], sh_by_depth[depth])}
+                inv_d = run_inversion(write_mtinv(event, used, [depth], band_dir, green_dir,
+                                                  correlate=False, shifts=sd))
+                mt = inv_d.moment_tensors[0]
+                want = next(r["vr"] for r in profile if r["depth_km"] == depth)
+                if abs(float(mt.total_VR) - want) > 0.5:
+                    raise RuntimeError(f"mttime VR {mt.total_VR:.2f} at {depth:g} km does not reproduce "
+                                       f"the block solve {want:.2f}")
+                tensors.append(mt)
+            inv_final = inv_d
+            inv_final.moment_tensors = tensors
+            write_mtinv(event, used, [z_pref], band_dir, green_dir, correlate=False, shifts=shift_s)
         zs = [float(m.depth) for m in inv_final.moment_tensors]
         inv_final.preferred_tensor_id = zs.index(z_pref)
     finally:
@@ -240,13 +353,19 @@ def select(event: Event, pool: list[dict], depths: list[float], band_dir: Path, 
     chosen_ids = {station_id(r) for r in used}
     # own VR of each unused station under the chosen solution at the preferred depth
     blk = blocks[z_pref]
+    sh_pref = sh_by_depth[z_pref]
+    i0, i1 = _v7_index_range(shifts)
+    if v8 is not None:                       # the T0 +- r window at that depth
+        T0i = int(round(v8["t0"]["T0_s"] / config.DT)) - shifts[0]
+        R = int(round(P.invert.sweepResidualMaxS / config.DT))
+        i0, i1 = T0i - R, T0i + R
     rejected = []
     for i, r in enumerate(rows):
         if station_id(r) in chosen_ids:
             continue
         best_own = -np.inf
-        for g in range(len(shifts)):
-            grid = np.array([[*c["sh"], g]])
+        for g in range(i0, i1 + 1):
+            grid = np.array([[*sh_pref, g]])
             _, own, _ = blk.solve(c["idx"] + [i], grid)
             best_own = max(best_own, float(own[0, -1]))
         rejected.append({**r, "station": station_id(r),
@@ -261,4 +380,52 @@ def select(event: Event, pool: list[dict], depths: list[float], band_dir: Path, 
         "shifts_s": shift_s, "preferred_depth_km": z_pref, "depth_rule": rule,
         "profile": [{k: (round(v, 2) if isinstance(v, float) else v) for k, v in r.items()} for r in profile],
     }
+    if v8 is not None:
+        info["method"] = ("sweep v8: station set chosen as v7; shifts re-fitted at every depth as T0 "
+                          f"(+-{P.invert.sweepT0MaxS:g} s) + per-station r (+-{P.invert.sweepResidualMaxS:g} s); "
+                          "depth = " + rule)
+        info["shifts_by_depth_s"] = {f"{d:g}": {station_id(rows[i]): shifts[g] * config.DT
+                                                for i, g in zip(c["idx"], sh_by_depth[d])} for d in depths}
+        info["depth_v8"] = v8
     return inv_final, used, rejected, info
+
+
+def _depth_v8(inv, blocks, depths, idx, rows, shifts):
+    """Selection v8 for the chosen set: per-depth T0 + r shifts, then the
+    depth_rules (pick, range, class, mechanism stability, T0 flags)."""
+    R = int(round(P.invert.sweepResidualMaxS / config.DT))
+    tmax = int(round(P.invert.sweepT0MaxS / config.DT))
+    T0s = list(range(-tmax, tmax + 1))
+    n_tr = len(P.invert.components) * len(idx)
+    fmax = {r["filter_hz"][1] for r in rows}
+    assert len(fmax) == 1, f"pool rows disagree on the filter band: {fmax}"
+    tmin_s = 1.0 / fmax.pop()
+    profile, sh_by_depth = [], {}
+    for depth in depths:
+        blk = blocks[depth]
+        vr_t0, sh_t0 = _common_scan(blk, idx, T0s, R)
+        fl = depth_rules.t0_flags(np.array(T0s) * config.DT, np.where(np.isfinite(vr_t0), vr_t0, np.nan),
+                                  n_tr, tmin_s)
+        j = T0s.index(int(round(fl["T0_s"] / config.DT)))
+        sh = sh_t0[j]
+        vr, own, a = blk.solve(idx, np.array([sh]))
+        pdc, mw, fps = _tensor(inv, a[0], depth)
+        sh_by_depth[depth] = [int(g) for g in sh]
+        profile.append(dict(depth_km=depth, vr=float(vr[0]), pdc=pdc, mw=mw,
+                            plane1=dict(zip(("strike", "dip", "rake"), [float(x) for x in fps[0]])),
+                            T0_s=fl["T0_s"], t0_flags=fl["flags"], min_own_vr=float(own[0].min()),
+                            vr_T0=[None if not np.isfinite(x) else round(float(x), 1) for x in vr_t0]))
+        print(f"  v8 z {depth:5.1f}: VR {vr[0]:5.1f} DC {pdc:3.0f} T0 {fl['T0_s']:+4.0f} s "
+              f"{','.join(fl['flags'])}")
+    pick = depth_rules.pick_depth(profile)
+    rng = depth_rules.depth_range(profile, n_tr)
+    mech = depth_rules.mechanism_stability(profile, pick["depth_km"], rng["depths_in_range_km"])
+    zp = pick["depth_km"]
+    prow = next(r for r in profile if r["depth_km"] == zp)
+    t0 = {"T0_s": prow["T0_s"], "flags": prow["t0_flags"], "T0_grid_s": [t * config.DT for t in T0s],
+          "vr_T0": prow["vr_T0"], "shortest_period_s": tmin_s}
+    out = {"pick": pick, "range": rng, "mechanism": mech, "t0": t0,
+           "T0_by_depth_s": {f"{r['depth_km']:g}": r["T0_s"] for r in profile}}
+    out["statement"] = depth_rules.statement(out)
+    prof = [{k: v for k, v in r.items() if k != "vr_T0"} for r in profile]
+    return out, sh_by_depth, prof

@@ -385,6 +385,14 @@ def quality_gates(solution: dict) -> dict:
     jk = solution.get("jackknife") or {}
     jk_rot = jk.get("max_tensor_rotation_deg") if jk.get("n_subsets") else None
     grade = grade_ingv(pref["vr"], n, pref["pdc"], jk_rot)
+    v8 = solution.get("depth_v8")
+    v8_ok = True
+    if v8:
+        # selection v8: an unstable mechanism over the depth range, or a
+        # flagged time shift, caps the grade at C (not auto-published)
+        v8_ok = v8["mechanism"]["stable"] and not v8["t0"]["flags"]
+        if not v8_ok and grade in ("A", "B"):
+            grade = "C"
     col = P.grade_vr_column(n)
     lo, hi = solution.get("depth_pick_flags", {}).get("depth_range_km",
                                                         (None, None))
@@ -396,6 +404,9 @@ def quality_gates(solution: dict) -> dict:
         "jackknife_stable": jk_rot is None or jk_rot <= P.invert.jackknifeMaxDeg,
         "min_stations": n >= P.invert.minStations,
     }
+    if v8:
+        checks["mechanism_stable_over_depth_range"] = bool(v8["mechanism"]["stable"])
+        checks["time_shift_unflagged"] = not v8["t0"]["flags"]
     return {
         "n_stations_used": n,
         "azimuthal_gap_deg": round(max(gaps), 1) if gaps else 360.0,
@@ -407,7 +418,10 @@ def quality_gates(solution: dict) -> dict:
         "grade": grade,
         "checks": checks,
         "warnings": {"depth_at_window_edge": at_edge,
-                     "jackknife_skipped": jk_rot is None},
+                     "jackknife_skipped": jk_rot is None,
+                     **({"depth_spike": v8["pick"]["spike"], "time_shift_flags": v8["t0"]["flags"],
+                         "depth_class": v8["range"]["class"]} if v8 else {})},
+        **({"depth_statement": v8["statement"]} if v8 else {}),
         "passed": grade <= P.publish.minGrade,   # "A" <= "B"
     }
 
@@ -421,7 +435,8 @@ def _provenance(model: str) -> dict:
         "code_commit": config.code_version(),
         "mttime_version": mttime.__version__, "obspy_version": obspy.__version__,
         "params": P.as_dict(), "params_file": P.source,
-        "preferred_rule": "maximum VR over the depth grid (mttime argmax)",
+        "preferred_rule": ("selection v8 depth rules (depth_rules.py)" if P.invert.depthShiftRule == "common"
+                           else "maximum VR over the depth grid (mttime argmax)"),
     }
 
 

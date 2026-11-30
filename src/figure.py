@@ -188,7 +188,7 @@ def make_share_figure(
             u_plot = np.ma.masked_where(np.abs(u_cm) < 0.02 * vmax, u_cm)
             axi = map_style.geo_axes(
                 fig, [0.275 + 0.23 * i, row_y[row], 0.21, panel_h],
-                model_region, labels=(i == 0),
+                model_region, labels=(i == 0), coast="full",
             )
             n_gnss = map_style.draw_context(
                 axi, model_region, ccrs, gnss_labels=(i == 0))
@@ -264,6 +264,14 @@ def make_share_figure(
         )
     else:
         text = "jackknife skipped (fewer than 4 stations)"
+    v8 = solution.get("depth_v8")
+    if v8:
+        lo, hi = v8["range"]["range_km"]
+        text = (f"Mechanism {'stable' if v8['mechanism']['stable'] else 'UNSTABLE'}, "
+                f"depth {lo:g}-{hi:g} km ({v8['range']['class']})"
+                + (f"\nTime shift flagged: {', '.join(v8['t0']['flags'])}" if v8["t0"]["flags"] else "")
+                + "\n" + text)
+        axe.set_ylim(-2.75, 1.35)
     axe.text(0, -1.45, text, ha="center", va="top", fontsize=8.5)
     axe.text(0.02, 0.985, "(e) solution stability",
              transform=axe.transAxes, va="top", ha="left", fontsize=9,
@@ -504,6 +512,12 @@ def plot_depth_sensitivity(solution: dict, out_path: Path) -> Path:
                 ax.axvline(d, color=c, lw=1.5, label=lab)
                 for d, c, lab in ref_lines
             ]
+            if solution.get("depth_v8"):
+                lo, hi = solution["depth_v8"]["range"]["range_km"]
+                span = ax.axvspan(lo, hi, color="0.85", zorder=0,
+                                  label=f"Depth range {lo:g}-{hi:g} km (F test)")
+                if title == series[0][0]:
+                    handles_span = span
             ax.plot(depths, values, "o", color="black", ms=4)
             ax.set_title(title, fontsize=11)
             ax.set_ylabel(ylabel, fontsize=9)
@@ -513,13 +527,17 @@ def plot_depth_sensitivity(solution: dict, out_path: Path) -> Path:
         band_hz = solution.get("filter_band_hz")
         band_txt = (f",  Filter: {1/band_hz[1]:.0f}-{1/band_hz[0]:.0f} s"
                     if band_hz else "")
+        v8 = solution.get("depth_v8")
         fig.suptitle(
             f"Depth Sensitivity - {ev['public_id']}  "
-            f"{ev['origin_time'][:16]}{band_txt},  Stations: {stations}",
+            f"{ev['origin_time'][:16]}{band_txt},  Stations: {stations}"
+            + (f"\n{v8['statement']}" if v8 else ""),
             fontsize=11,
         )
+        if v8:
+            handles = handles + [handles_span]
         fig.legend(handles=handles, loc="lower center",
-                   ncol=len(ref_lines), fontsize=9, frameon=True,
+                   ncol=min(len(handles), 3), fontsize=9, frameon=True,
                    bbox_to_anchor=(0.5, 0.30))
         fig.tight_layout(rect=[0, 0.38, 1, 1])
 

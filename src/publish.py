@@ -42,6 +42,11 @@ def draft_text(solution: dict, forward: dict, passes: list[dict]) -> tuple[str, 
         "",
         f"Mw: {pref['mw']:.2f}",
         f"Centroid depth: {pref['depth_km']:g} km (GeoNet initial: {ev['depth_km']:g} km)",
+        *([f"Depth constraint: {solution['depth_v8']['statement']}",
+           "  (depth range = depths fitting as well as the best within a 95% F test, "
+           "one datum per trace; mechanism stable = every depth in that range within "
+           f"{solution['depth_v8']['mechanism']['threshold_deg']:g} deg of this mechanism)"]
+          if solution.get("depth_v8") else []),
         f"Variance reduction: {pref['vr']:.0f}%  |  DC {pref['pdc']:.0f}% / CLVD {pref['pclvd']:.0f}%",
         f"Filter band: {1/solution['filter_band_hz'][1]:.0f}-"
         f"{1/solution['filter_band_hz'][0]:.0f} s  |  "
@@ -82,7 +87,8 @@ def draft_text(solution: dict, forward: dict, passes: list[dict]) -> tuple[str, 
     alt = solution.get("forward_model_max_vr")
     if alt:
         lines.append(
-            f"Depth trade-off: the preferred depth is the maximum %DC on the VR plateau; "
+            f"Depth trade-off: the preferred depth is "
+            f"{solution['depth_pick_flags'].get('preferred_rule', 'the maximum %DC on the VR plateau')}; "
             f"at the maximum-VR depth ({alt['depth_km']:g} km, VR {alt['vr']:.0f}%, DC {alt['pdc']:.0f}%, "
             f"Mw {alt['mw']:.2f}) the predicted peak displacement is {alt['peak_abs_cm']:.2f} cm "
             f"(figure *_stations_displacement_field_maxVR.jpg)."
