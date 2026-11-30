@@ -141,8 +141,9 @@ def _refine(blk: _Blocks, sta_idx: list[int], sh: list[int], floor: float, passe
             grid = np.array([[*sh[:j], g, *sh[j + 1:]] for g in allowed])
             vr, own, _ = blk.solve(sta_idx, grid)
             vr = np.where(own.min(axis=1) >= floor, vr, -np.inf)
-            g = allowed[int(np.argmax(vr))]
-            if np.isfinite(vr[g]) and g != sh[j]:
+            jb = int(np.argmax(vr))
+            g = allowed[jb]
+            if np.isfinite(vr[jb]) and g != sh[j]:
                 sh[j] = g; changed = True
         if not changed:
             break
@@ -275,7 +276,8 @@ def select(event: Event, pool: list[dict], depths: list[float], band_dir: Path, 
             blk = blocks[depth]
             for vr0, mask in stage_a[depth]:
                 idx = [int(i) for i in np.flatnonzero(mask)]
-                sh0 = [shifts.index(int(np.clip(blk.auto[i], shifts[0], shifts[-1]))) for i in idx]
+                s7 = int(round(P.invert.sweepShiftMaxS / config.DT))      # v7 grid
+                sh0 = [shifts.index(int(np.clip(blk.auto[i], -s7, s7))) for i in idx]
                 sh, vr, own, a = _refine(blk, idx, sh0, floor)
                 cands.append(dict(depth=depth, idx=idx, sh=sh, vr=vr, nsec=int((onehot[idx].sum(0) > 0).sum()),
                                   n=len(idx), own=own))

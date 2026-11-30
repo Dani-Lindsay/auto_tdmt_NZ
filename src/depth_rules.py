@@ -111,7 +111,12 @@ def t0_flags(T0s, vrs, n_traces: int, shortest_period_s: float) -> dict:
     T, V = T0s[ok], vrs[ok]
     tol = f_tolerance(float(V.max()), n_traces)
     within = V >= V.max() - tol
-    jb = int(np.argmax(V))
+    # VR(T0) is flat over ~2r because each station's residual absorbs T0:
+    # among T0s tied at the maximum (within 0.1 VR, same fit) report the
+    # one nearest zero. (Not the nearest within tolerance: that slides down
+    # the flank and loses fit, 2026p896580 77 -> 58 VR.)
+    tied = np.flatnonzero(V >= V.max() - 0.1)
+    jb = int(tied[np.argmin(np.abs(T[tied]))])
     flags = []
     if within[0] or within[-1]:
         flags.append("unbounded")
