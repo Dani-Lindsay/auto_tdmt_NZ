@@ -3266,3 +3266,4 @@ PublicID,Date,Latitude,Longitude,GeoNet_M,GeoNet_depth,Outcome,Stage,Reason,Best
 2026p915701,2026-12-05T19:25:50.962Z,-38.836200714,177.360519409,2.770514278844246,10.0,not_attempted,processing floor,deleted by GeoNet,,
 2026p915702,2026-12-05T19:26:22.758Z,-40.091701508,176.531387329,2.5791316487133003,5.0,not_attempted,processing floor,deleted by GeoNet,,
 2026p915805,2026-12-05T20:21:06.423Z,-41.811256409,172.665313721,3.702977593178479,66.58085632324219,not_attempted,processing floor,depth 66.5809 km > 50 km (below GF library; no surface displacement possible),,
+2026p917148,2026-12-06T08:16:52.005Z,-38.306407928,178.380706787,2.2869190414530896,14.754671096801758,not_attempted,processing floor,prelim M2.3 < 3.7,,
