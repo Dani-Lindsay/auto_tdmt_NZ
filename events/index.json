@@ -434,6 +434,15 @@
       "reason": "no station set passes own VR >= 25 with >= 4 sectors at any depth",
       "best_vr": 0.0,
       "run_utc": "2026-12-14T23:21:32.874865+00:00"
+    },
+    "2026p960497": {
+      "status": "ok",
+      "mw": 3.9106370598427986,
+      "depth_km": 6.0,
+      "vr": 86.29614893666435,
+      "pdc": 91.46650753538837,
+      "publish": false,
+      "run_utc": "2026-12-22T14:34:33.913202+00:00"
     }
   },
   "published": [
@@ -21934,7 +21943,7 @@
       "eval_status": null,
       "depth_type": null,
       "reason": "prelim M3.4 < 3.7",
-      "seen_utc": "2026-12-22T06:33:46.038588+00:00"
+      "seen_utc": "2026-12-22T14:33:14.965648+00:00"
     },
     "2026p873572": {
       "public_id": "2026p873572",
@@ -21968,7 +21977,7 @@
       "eval_status": null,
       "depth_type": null,
       "reason": "prelim M2.1 < 3.7",
-      "seen_utc": "2026-12-22T06:33:46.038572+00:00"
+      "seen_utc": "2026-12-22T14:33:14.965634+00:00"
     },
     "2026p874729": {
       "public_id": "2026p874729",
@@ -21985,7 +21994,7 @@
       "eval_status": null,
       "depth_type": null,
       "reason": "prelim M3.5 < 3.7",
-      "seen_utc": "2026-12-22T06:33:46.038577+00:00"
+      "seen_utc": "2026-12-22T14:33:14.965639+00:00"
     },
     "2026p874363": {
       "public_id": "2026p874363",
@@ -22002,7 +22011,7 @@
       "eval_status": null,
       "depth_type": null,
       "reason": "prelim M2.9 < 3.7",
-      "seen_utc": "2026-12-22T06:33:46.038583+00:00"
+      "seen_utc": "2026-12-22T14:33:14.965644+00:00"
     },
     "2026p876577": {
       "public_id": "2026p876577",
@@ -22019,7 +22028,7 @@
       "eval_status": null,
       "depth_type": null,
       "reason": "deleted by GeoNet",
-      "seen_utc": "2026-12-22T06:33:46.038567+00:00"
+      "seen_utc": "2026-12-22T14:33:14.965628+00:00"
     },
     "2026p878814": {
       "public_id": "2026p878814",
@@ -22036,7 +22045,7 @@
       "eval_status": null,
       "depth_type": null,
       "reason": "prelim M2.8 < 3.7",
-      "seen_utc": "2026-12-22T06:33:46.038563+00:00"
+      "seen_utc": "2026-12-22T14:33:14.965624+00:00"
     },
     "2026p880054": {
       "public_id": "2026p880054",
@@ -22053,7 +22062,7 @@
       "eval_status": null,
       "depth_type": null,
       "reason": "deleted by GeoNet",
-      "seen_utc": "2026-12-22T06:33:46.038553+00:00"
+      "seen_utc": "2026-12-22T14:33:14.965612+00:00"
     },
     "2026p879331": {
       "public_id": "2026p879331",
@@ -22070,7 +22079,7 @@
       "eval_status": null,
       "depth_type": null,
       "reason": "prelim M2.4 < 3.7",
-      "seen_utc": "2026-12-22T06:33:46.038558+00:00"
+      "seen_utc": "2026-12-22T14:33:14.965619+00:00"
     },
     "2026p885349": {
       "public_id": "2026p885349",
@@ -22087,7 +22096,7 @@
       "eval_status": null,
       "depth_type": null,
       "reason": "deleted by GeoNet",
-      "seen_utc": "2026-12-22T06:33:46.038549+00:00"
+      "seen_utc": "2026-12-22T14:33:14.965608+00:00"
     },
     "2026p886172": {
       "public_id": "2026p886172",
@@ -22104,7 +22113,7 @@
       "eval_status": null,
       "depth_type": null,
       "reason": "prelim M3.1 < 3.7",
-      "seen_utc": "2026-12-22T06:33:46.038545+00:00"
+      "seen_utc": "2026-12-22T14:33:14.965603+00:00"
     },
     "2026p887895": {
       "public_id": "2026p887895",
@@ -22121,7 +22130,7 @@
       "eval_status": null,
       "depth_type": null,
       "reason": "prelim M3.5 < 3.7",
-      "seen_utc": "2026-12-22T06:33:46.038531+00:00"
+      "seen_utc": "2026-12-22T14:33:14.965587+00:00"
     },
     "2026p887257": {
       "public_id": "2026p887257",
@@ -22138,7 +22147,7 @@
       "eval_status": null,
       "depth_type": null,
       "reason": "prelim M2.3 < 3.7",
-      "seen_utc": "2026-12-22T06:33:46.038536+00:00"
+      "seen_utc": "2026-12-22T14:33:14.965593+00:00"
     },
     "2026p887228": {
       "public_id": "2026p887228",
@@ -22155,7 +22164,7 @@
       "eval_status": null,
       "depth_type": null,
       "reason": "deleted by GeoNet",
-      "seen_utc": "2026-12-22T06:33:46.038540+00:00"
+      "seen_utc": "2026-12-22T14:33:14.965598+00:00"
     },
     "2026p888660": {
       "public_id": "2026p888660",
@@ -22172,7 +22181,7 @@
       "eval_status": null,
       "depth_type": null,
       "reason": "prelim M2.7 < 3.7",
-      "seen_utc": "2026-12-22T06:33:46.038525+00:00"
+      "seen_utc": "2026-12-22T14:33:14.965579+00:00"
     },
     "2026p889042": {
       "public_id": "2026p889042",
@@ -22189,7 +22198,7 @@
       "eval_status": null,
       "depth_type": null,
       "reason": "prelim M3.1 < 3.7",
-      "seen_utc": "2026-12-22T06:33:46.038520+00:00"
+      "seen_utc": "2026-12-22T14:33:14.965570+00:00"
     },
     "2026p890058": {
       "public_id": "2026p890058",
@@ -22206,7 +22215,7 @@
       "eval_status": null,
       "depth_type": null,
       "reason": "prelim M3.0 < 3.7",
-      "seen_utc": "2026-12-22T06:33:46.038510+00:00"
+      "seen_utc": "2026-12-22T14:33:14.965541+00:00"
     },
     "2026p889816": {
       "public_id": "2026p889816",
@@ -22223,7 +22232,7 @@
       "eval_status": null,
       "depth_type": null,
       "reason": "deleted by GeoNet",
-      "seen_utc": "2026-12-22T06:33:46.038515+00:00"
+      "seen_utc": "2026-12-22T14:33:14.965546+00:00"
     },
     "2026p894443": {
       "public_id": "2026p894443",
@@ -22240,7 +22249,7 @@
       "eval_status": null,
       "depth_type": null,
       "reason": "deleted by GeoNet",
-      "seen_utc": "2026-12-22T06:33:46.038479+00:00"
+      "seen_utc": "2026-12-22T14:33:14.965530+00:00"
     },
     "2026p893664": {
       "public_id": "2026p893664",
@@ -22257,7 +22266,7 @@
       "eval_status": null,
       "depth_type": null,
       "reason": "prelim M3.0 < 3.7",
-      "seen_utc": "2026-12-22T06:33:46.038484+00:00"
+      "seen_utc": "2026-12-22T14:33:14.965536+00:00"
     },
     "2026p896420": {
       "public_id": "2026p896420",
@@ -22274,7 +22283,7 @@
       "eval_status": null,
       "depth_type": null,
       "reason": "prelim M1.9 < 3.7",
-      "seen_utc": "2026-12-22T06:33:46.038465+00:00"
+      "seen_utc": "2026-12-22T14:33:14.965516+00:00"
     },
     "2026p896251": {
       "public_id": "2026p896251",
@@ -22291,7 +22300,7 @@
       "eval_status": null,
       "depth_type": null,
       "reason": "prelim M2.5 < 3.7",
-      "seen_utc": "2026-12-22T06:33:46.038471+00:00"
+      "seen_utc": "2026-12-22T14:33:14.965521+00:00"
     },
     "2026p896228": {
       "public_id": "2026p896228",
@@ -22308,7 +22317,7 @@
       "eval_status": null,
       "depth_type": null,
       "reason": "prelim M3.5 < 3.7",
-      "seen_utc": "2026-12-22T06:33:46.038475+00:00"
+      "seen_utc": "2026-12-22T14:33:14.965525+00:00"
     },
     "2026p897331": {
       "public_id": "2026p897331",
@@ -22325,7 +22334,7 @@
       "eval_status": null,
       "depth_type": null,
       "reason": "prelim M3.3 < 3.7",
-      "seen_utc": "2026-12-22T06:33:46.038460+00:00"
+      "seen_utc": "2026-12-22T14:33:14.965510+00:00"
     },
     "2026p898301": {
       "public_id": "2026p898301",
@@ -22342,7 +22351,7 @@
       "eval_status": null,
       "depth_type": null,
       "reason": "prelim M2.5 < 3.7",
-      "seen_utc": "2026-12-22T06:33:46.038445+00:00"
+      "seen_utc": "2026-12-22T14:33:14.965493+00:00"
     },
     "2026p898297": {
       "public_id": "2026p898297",
@@ -22359,7 +22368,7 @@
       "eval_status": null,
       "depth_type": null,
       "reason": "prelim M3.5 < 3.7",
-      "seen_utc": "2026-12-22T06:33:46.038450+00:00"
+      "seen_utc": "2026-12-22T14:33:14.965500+00:00"
     },
     "2026p897860": {
       "public_id": "2026p897860",
@@ -22376,7 +22385,7 @@
       "eval_status": null,
       "depth_type": null,
       "reason": "depth 70.739 km > 50 km (below GF library; no surface displacement possible)",
-      "seen_utc": "2026-12-22T06:33:46.038455+00:00"
+      "seen_utc": "2026-12-22T14:33:14.965505+00:00"
     },
     "2026p899159": {
       "public_id": "2026p899159",
@@ -22393,7 +22402,7 @@
       "eval_status": null,
       "depth_type": null,
       "reason": "prelim M2.7 < 3.7",
-      "seen_utc": "2026-12-22T06:33:46.038441+00:00"
+      "seen_utc": "2026-12-22T14:33:14.965478+00:00"
     },
     "2026p899770": {
       "public_id": "2026p899770",
@@ -22410,7 +22419,7 @@
       "eval_status": null,
       "depth_type": null,
       "reason": "prelim M3.2 < 3.7",
-      "seen_utc": "2026-12-22T06:33:46.038431+00:00"
+      "seen_utc": "2026-12-22T14:33:14.965468+00:00"
     },
     "2026p899753": {
       "public_id": "2026p899753",
@@ -22427,7 +22436,7 @@
       "eval_status": null,
       "depth_type": null,
       "reason": "prelim M3.0 < 3.7",
-      "seen_utc": "2026-12-22T06:33:46.038436+00:00"
+      "seen_utc": "2026-12-22T14:33:14.965473+00:00"
     },
     "2026p900853": {
       "public_id": "2026p900853",
@@ -22444,7 +22453,7 @@
       "eval_status": null,
       "depth_type": null,
       "reason": "prelim M2.8 < 3.7",
-      "seen_utc": "2026-12-22T06:33:46.038417+00:00"
+      "seen_utc": "2026-12-22T14:33:14.965454+00:00"
     },
     "2026p900620": {
       "public_id": "2026p900620",
@@ -22461,7 +22470,7 @@
       "eval_status": null,
       "depth_type": null,
       "reason": "prelim M3.0 < 3.7",
-      "seen_utc": "2026-12-22T06:33:46.038421+00:00"
+      "seen_utc": "2026-12-22T14:33:14.965460+00:00"
     },
     "2026p900442": {
       "public_id": "2026p900442",
@@ -22478,7 +22487,7 @@
       "eval_status": null,
       "depth_type": null,
       "reason": "prelim M2.6 < 3.7",
-      "seen_utc": "2026-12-22T06:33:46.038426+00:00"
+      "seen_utc": "2026-12-22T14:33:14.965464+00:00"
     },
     "2026p903115": {
       "public_id": "2026p903115",
@@ -22495,7 +22504,7 @@
       "eval_status": null,
       "depth_type": null,
       "reason": "prelim M2.5 < 3.7",
-      "seen_utc": "2026-12-22T06:33:46.038400+00:00"
+      "seen_utc": "2026-12-22T14:33:14.965439+00:00"
     },
     "2026p903109": {
       "public_id": "2026p903109",
@@ -22512,7 +22521,7 @@
       "eval_status": null,
       "depth_type": null,
       "reason": "prelim M2.2 < 3.7",
-      "seen_utc": "2026-12-22T06:33:46.038406+00:00"
+      "seen_utc": "2026-12-22T14:33:14.965444+00:00"
     },
     "2026p901911": {
       "public_id": "2026p901911",
@@ -22529,7 +22538,7 @@
       "eval_status": null,
       "depth_type": null,
       "reason": "prelim M2.8 < 3.7",
-      "seen_utc": "2026-12-22T06:33:46.038411+00:00"
+      "seen_utc": "2026-12-22T14:33:14.965448+00:00"
     },
     "2026p904724": {
       "public_id": "2026p904724",
@@ -22546,7 +22555,7 @@
       "eval_status": null,
       "depth_type": null,
       "reason": "prelim M2.6 < 3.7",
-      "seen_utc": "2026-12-22T06:33:46.038386+00:00"
+      "seen_utc": "2026-12-22T14:33:14.965426+00:00"
     },
     "2026p903626": {
       "public_id": "2026p903626",
@@ -22563,7 +22572,7 @@
       "eval_status": null,
       "depth_type": null,
       "reason": "prelim M2.9 < 3.7",
-      "seen_utc": "2026-12-22T06:33:46.038391+00:00"
+      "seen_utc": "2026-12-22T14:33:14.965431+00:00"
     },
     "2026p903202": {
       "public_id": "2026p903202",
@@ -22580,7 +22589,7 @@
       "eval_status": null,
       "depth_type": null,
       "reason": "prelim M2.5 < 3.7",
-      "seen_utc": "2026-12-22T06:33:46.038396+00:00"
+      "seen_utc": "2026-12-22T14:33:14.965435+00:00"
     },
     "2026p907431": {
       "public_id": "2026p907431",
@@ -22597,7 +22606,7 @@
       "eval_status": null,
       "depth_type": null,
       "reason": "depth 67.7551 km > 50 km (below GF library; no surface displacement possible)",
-      "seen_utc": "2026-12-22T06:33:46.038372+00:00"
+      "seen_utc": "2026-12-22T14:33:14.965411+00:00"
     },
     "2026p906318": {
       "public_id": "2026p906318",
@@ -22614,7 +22623,7 @@
       "eval_status": null,
       "depth_type": null,
       "reason": "prelim M2.9 < 3.7",
-      "seen_utc": "2026-12-22T06:33:46.038376+00:00"
+      "seen_utc": "2026-12-22T14:33:14.965416+00:00"
     },
     "2026p905652": {
       "public_id": "2026p905652",
@@ -22631,7 +22640,7 @@
       "eval_status": null,
       "depth_type": null,
       "reason": "prelim M3.2 < 3.7",
-      "seen_utc": "2026-12-22T06:33:46.038382+00:00"
+      "seen_utc": "2026-12-22T14:33:14.965421+00:00"
     },
     "2026p908503": {
       "public_id": "2026p908503",
@@ -22648,7 +22657,7 @@
       "eval_status": null,
       "depth_type": null,
       "reason": "prelim M2.1 < 3.7",
-      "seen_utc": "2026-12-22T06:33:46.038363+00:00"
+      "seen_utc": "2026-12-22T14:33:14.965401+00:00"
     },
     "2026p908091": {
       "public_id": "2026p908091",
@@ -22665,7 +22674,7 @@
       "eval_status": null,
       "depth_type": null,
       "reason": "deleted by GeoNet",
-      "seen_utc": "2026-12-22T06:33:46.038367+00:00"
+      "seen_utc": "2026-12-22T14:33:14.965406+00:00"
     },
     "2026p912472": {
       "public_id": "2026p912472",
@@ -22682,7 +22691,7 @@
       "eval_status": null,
       "depth_type": null,
       "reason": "prelim M2.4 < 3.7",
-      "seen_utc": "2026-12-22T06:33:46.038357+00:00"
+      "seen_utc": "2026-12-22T14:33:14.965396+00:00"
     },
     "2026p913681": {
       "public_id": "2026p913681",
@@ -22699,7 +22708,7 @@
       "eval_status": null,
       "depth_type": null,
       "reason": "prelim M3.0 < 3.7",
-      "seen_utc": "2026-12-22T06:33:46.038333+00:00"
+      "seen_utc": "2026-12-22T14:33:14.965373+00:00"
     },
     "2026p913329": {
       "public_id": "2026p913329",
@@ -22716,7 +22725,7 @@
       "eval_status": null,
       "depth_type": null,
       "reason": "deleted by GeoNet",
-      "seen_utc": "2026-12-22T06:33:46.038337+00:00"
+      "seen_utc": "2026-12-22T14:33:14.965377+00:00"
     },
     "2026p913322": {
       "public_id": "2026p913322",
@@ -22733,7 +22742,7 @@
       "eval_status": null,
       "depth_type": null,
       "reason": "deleted by GeoNet",
-      "seen_utc": "2026-12-22T06:33:46.038341+00:00"
+      "seen_utc": "2026-12-22T14:33:14.965381+00:00"
     },
     "2026p913060": {
       "public_id": "2026p913060",
@@ -22750,7 +22759,7 @@
       "eval_status": null,
       "depth_type": null,
       "reason": "prelim M3.0 < 3.7",
-      "seen_utc": "2026-12-22T06:33:46.038346+00:00"
+      "seen_utc": "2026-12-22T14:33:14.965386+00:00"
     },
     "2026p913035": {
       "public_id": "2026p913035",
@@ -22767,7 +22776,7 @@
       "eval_status": null,
       "depth_type": null,
       "reason": "prelim M2.9 < 3.7",
-      "seen_utc": "2026-12-22T06:33:46.038353+00:00"
+      "seen_utc": "2026-12-22T14:33:14.965391+00:00"
     },
     "2026p915118": {
       "public_id": "2026p915118",
@@ -22784,7 +22793,7 @@
       "eval_status": null,
       "depth_type": null,
       "reason": "prelim M3.7 < 3.7",
-      "seen_utc": "2026-12-22T06:33:46.038328+00:00"
+      "seen_utc": "2026-12-22T14:33:14.965362+00:00"
     },
     "2026p915805": {
       "public_id": "2026p915805",
@@ -22801,7 +22810,7 @@
       "eval_status": null,
       "depth_type": null,
       "reason": "depth 66.5809 km > 50 km (below GF library; no surface displacement possible)",
-      "seen_utc": "2026-12-22T06:33:46.038315+00:00"
+      "seen_utc": "2026-12-22T14:33:14.965350+00:00"
     },
     "2026p915702": {
       "public_id": "2026p915702",
@@ -22818,7 +22827,7 @@
       "eval_status": null,
       "depth_type": null,
       "reason": "deleted by GeoNet",
-      "seen_utc": "2026-12-22T06:33:46.038320+00:00"
+      "seen_utc": "2026-12-22T14:33:14.965354+00:00"
     },
     "2026p915701": {
       "public_id": "2026p915701",
@@ -22835,7 +22844,7 @@
       "eval_status": null,
       "depth_type": null,
       "reason": "deleted by GeoNet",
-      "seen_utc": "2026-12-22T06:33:46.038323+00:00"
+      "seen_utc": "2026-12-22T14:33:14.965358+00:00"
     },
     "2026p917148": {
       "public_id": "2026p917148",
@@ -22852,7 +22861,7 @@
       "eval_status": null,
       "depth_type": null,
       "reason": "prelim M2.3 < 3.7",
-      "seen_utc": "2026-12-22T06:33:46.038309+00:00"
+      "seen_utc": "2026-12-22T14:33:14.965344+00:00"
     },
     "2026p917353": {
       "public_id": "2026p917353",
@@ -22869,7 +22878,7 @@
       "eval_status": null,
       "depth_type": null,
       "reason": "deleted by GeoNet",
-      "seen_utc": "2026-12-22T06:33:46.038304+00:00"
+      "seen_utc": "2026-12-22T14:33:14.965340+00:00"
     },
     "2026p918563": {
       "public_id": "2026p918563",
@@ -22903,7 +22912,7 @@
       "eval_status": null,
       "depth_type": null,
       "reason": "prelim M2.5 < 3.7",
-      "seen_utc": "2026-12-22T06:33:46.038300+00:00"
+      "seen_utc": "2026-12-22T14:33:14.965336+00:00"
     },
     "2026p921799": {
       "public_id": "2026p921799",
@@ -22920,7 +22929,7 @@
       "eval_status": null,
       "depth_type": null,
       "reason": "deleted by GeoNet",
-      "seen_utc": "2026-12-22T06:33:46.038295+00:00"
+      "seen_utc": "2026-12-22T14:33:14.965331+00:00"
     },
     "2026p924745": {
       "public_id": "2026p924745",
@@ -22937,7 +22946,7 @@
       "eval_status": null,
       "depth_type": null,
       "reason": "prelim M3.0 < 3.7",
-      "seen_utc": "2026-12-22T06:33:46.038291+00:00"
+      "seen_utc": "2026-12-22T14:33:14.965327+00:00"
     },
     "2026p925594": {
       "public_id": "2026p925594",
@@ -22954,7 +22963,7 @@
       "eval_status": null,
       "depth_type": null,
       "reason": "prelim M3.0 < 3.7",
-      "seen_utc": "2026-12-22T06:33:46.038281+00:00"
+      "seen_utc": "2026-12-22T14:33:14.965318+00:00"
     },
     "2026p925070": {
       "public_id": "2026p925070",
@@ -22971,7 +22980,7 @@
       "eval_status": null,
       "depth_type": null,
       "reason": "prelim M2.6 < 3.7",
-      "seen_utc": "2026-12-22T06:33:46.038286+00:00"
+      "seen_utc": "2026-12-22T14:33:14.965323+00:00"
     },
     "2026p926863": {
       "public_id": "2026p926863",
@@ -22988,7 +22997,7 @@
       "eval_status": null,
       "depth_type": null,
       "reason": "prelim M3.0 < 3.7",
-      "seen_utc": "2026-12-22T06:33:46.038276+00:00"
+      "seen_utc": "2026-12-22T14:33:14.965313+00:00"
     },
     "2026p928766": {
       "public_id": "2026p928766",
@@ -23005,7 +23014,7 @@
       "eval_status": null,
       "depth_type": null,
       "reason": "prelim M2.7 < 3.7",
-      "seen_utc": "2026-12-22T06:33:46.038270+00:00"
+      "seen_utc": "2026-12-22T14:33:14.965308+00:00"
     },
     "2026p931947": {
       "public_id": "2026p931947",
@@ -23022,7 +23031,7 @@
       "eval_status": null,
       "depth_type": null,
       "reason": "prelim M2.2 < 3.7",
-      "seen_utc": "2026-12-22T06:33:46.038258+00:00"
+      "seen_utc": "2026-12-22T14:33:14.965296+00:00"
     },
     "2026p931897": {
       "public_id": "2026p931897",
@@ -23039,7 +23048,7 @@
       "eval_status": null,
       "depth_type": null,
       "reason": "depth 228.114 km > 50 km (below GF library; no surface displacement possible)",
-      "seen_utc": "2026-12-22T06:33:46.038265+00:00"
+      "seen_utc": "2026-12-22T14:33:14.965303+00:00"
     },
     "2026p935036": {
       "public_id": "2026p935036",
@@ -23056,7 +23065,7 @@
       "eval_status": null,
       "depth_type": null,
       "reason": "prelim M2.9 < 3.7",
-      "seen_utc": "2026-12-22T06:33:46.038239+00:00"
+      "seen_utc": "2026-12-22T14:33:14.965278+00:00"
     },
     "2026p934904": {
       "public_id": "2026p934904",
@@ -23073,7 +23082,7 @@
       "eval_status": null,
       "depth_type": null,
       "reason": "deleted by GeoNet",
-      "seen_utc": "2026-12-22T06:33:46.038244+00:00"
+      "seen_utc": "2026-12-22T14:33:14.965283+00:00"
     },
     "2026p934602": {
       "public_id": "2026p934602",
@@ -23090,7 +23099,7 @@
       "eval_status": null,
       "depth_type": null,
       "reason": "prelim M3.2 < 3.7",
-      "seen_utc": "2026-12-22T06:33:46.038248+00:00"
+      "seen_utc": "2026-12-22T14:33:14.965287+00:00"
     },
     "2026p934594": {
       "public_id": "2026p934594",
@@ -23107,7 +23116,7 @@
       "eval_status": null,
       "depth_type": null,
       "reason": "prelim M3.0 < 3.7",
-      "seen_utc": "2026-12-22T06:33:46.038254+00:00"
+      "seen_utc": "2026-12-22T14:33:14.965291+00:00"
     },
     "2026p937699": {
       "public_id": "2026p937699",
@@ -23124,7 +23133,7 @@
       "eval_status": null,
       "depth_type": null,
       "reason": "prelim M3.3 < 3.7",
-      "seen_utc": "2026-12-22T06:33:46.038234+00:00"
+      "seen_utc": "2026-12-22T14:33:14.965273+00:00"
     },
     "2026p939356": {
       "public_id": "2026p939356",
@@ -23141,7 +23150,7 @@
       "eval_status": null,
       "depth_type": null,
       "reason": "prelim M3.0 < 3.7",
-      "seen_utc": "2026-12-22T06:33:46.038223+00:00"
+      "seen_utc": "2026-12-22T14:33:14.965263+00:00"
     },
     "2026p939355": {
       "public_id": "2026p939355",
@@ -23158,7 +23167,7 @@
       "eval_status": null,
       "depth_type": null,
       "reason": "prelim M2.7 < 3.7",
-      "seen_utc": "2026-12-22T06:33:46.038230+00:00"
+      "seen_utc": "2026-12-22T14:33:14.965269+00:00"
     },
     "2026p941368": {
       "public_id": "2026p941368",
@@ -23175,7 +23184,7 @@
       "eval_status": null,
       "depth_type": null,
       "reason": "prelim M2.7 < 3.7",
-      "seen_utc": "2026-12-22T06:33:46.038198+00:00"
+      "seen_utc": "2026-12-22T14:33:14.965251+00:00"
     },
     "2026p940896": {
       "public_id": "2026p940896",
@@ -23192,7 +23201,7 @@
       "eval_status": null,
       "depth_type": null,
       "reason": "prelim M2.7 < 3.7",
-      "seen_utc": "2026-12-22T06:33:46.038203+00:00"
+      "seen_utc": "2026-12-22T14:33:14.965257+00:00"
     },
     "2026p943202": {
       "public_id": "2026p943202",
@@ -23209,7 +23218,7 @@
       "eval_status": null,
       "depth_type": null,
       "reason": "prelim M2.6 < 3.7",
-      "seen_utc": "2026-12-22T06:33:46.038188+00:00"
+      "seen_utc": "2026-12-22T14:33:14.965242+00:00"
     },
     "2026p942453": {
       "public_id": "2026p942453",
@@ -23226,7 +23235,7 @@
       "eval_status": null,
       "depth_type": null,
       "reason": "deleted by GeoNet",
-      "seen_utc": "2026-12-22T06:33:46.038193+00:00"
+      "seen_utc": "2026-12-22T14:33:14.965247+00:00"
     },
     "2026p944840": {
       "public_id": "2026p944840",
@@ -23243,7 +23252,7 @@
       "eval_status": null,
       "depth_type": null,
       "reason": "prelim M3.0 < 3.7",
-      "seen_utc": "2026-12-22T06:33:46.038179+00:00"
+      "seen_utc": "2026-12-22T14:33:14.965232+00:00"
     },
     "2026p944684": {
       "public_id": "2026p944684",
@@ -23260,7 +23269,7 @@
       "eval_status": null,
       "depth_type": null,
       "reason": "prelim M3.2 < 3.7",
-      "seen_utc": "2026-12-22T06:33:46.038183+00:00"
+      "seen_utc": "2026-12-22T14:33:14.965238+00:00"
     },
     "2026p945612": {
       "public_id": "2026p945612",
@@ -23277,7 +23286,7 @@
       "eval_status": null,
       "depth_type": null,
       "reason": "prelim M2.8 < 3.7",
-      "seen_utc": "2026-12-22T06:33:46.038173+00:00"
+      "seen_utc": "2026-12-22T14:33:14.965227+00:00"
     },
     "2026p946296": {
       "public_id": "2026p946296",
@@ -23294,7 +23303,7 @@
       "eval_status": null,
       "depth_type": null,
       "reason": "deleted by GeoNet",
-      "seen_utc": "2026-12-22T06:33:46.038158+00:00"
+      "seen_utc": "2026-12-22T14:33:14.965213+00:00"
     },
     "2026p946295": {
       "public_id": "2026p946295",
@@ -23311,7 +23320,7 @@
       "eval_status": null,
       "depth_type": null,
       "reason": "deleted by GeoNet",
-      "seen_utc": "2026-12-22T06:33:46.038164+00:00"
+      "seen_utc": "2026-12-22T14:33:14.965218+00:00"
     },
     "2026p946277": {
       "public_id": "2026p946277",
@@ -23328,7 +23337,7 @@
       "eval_status": null,
       "depth_type": null,
       "reason": "deleted by GeoNet",
-      "seen_utc": "2026-12-22T06:33:46.038169+00:00"
+      "seen_utc": "2026-12-22T14:33:14.965223+00:00"
     },
     "2026p949466": {
       "public_id": "2026p949466",
@@ -23345,7 +23354,7 @@
       "eval_status": null,
       "depth_type": null,
       "reason": "deleted by GeoNet",
-      "seen_utc": "2026-12-22T06:33:46.038154+00:00"
+      "seen_utc": "2026-12-22T14:33:14.965209+00:00"
     },
     "2026p952269": {
       "public_id": "2026p952269",
@@ -23362,7 +23371,7 @@
       "eval_status": null,
       "depth_type": null,
       "reason": "prelim M3.5 < 3.7",
-      "seen_utc": "2026-12-22T06:33:46.038148+00:00"
+      "seen_utc": "2026-12-22T14:33:14.965205+00:00"
     },
     "2026p955545": {
       "public_id": "2026p955545",
@@ -23379,7 +23388,7 @@
       "eval_status": null,
       "depth_type": null,
       "reason": "deleted by GeoNet",
-      "seen_utc": "2026-12-22T06:33:46.038142+00:00"
+      "seen_utc": "2026-12-22T14:33:14.965199+00:00"
     },
     "2026p956606": {
       "public_id": "2026p956606",
@@ -23396,7 +23405,7 @@
       "eval_status": null,
       "depth_type": null,
       "reason": "prelim M2.9 < 3.7",
-      "seen_utc": "2026-12-22T06:33:46.038136+00:00"
+      "seen_utc": "2026-12-22T14:33:14.965194+00:00"
     },
     "2026p958063": {
       "public_id": "2026p958063",
@@ -23413,7 +23422,7 @@
       "eval_status": null,
       "depth_type": null,
       "reason": "prelim M3.1 < 3.7",
-      "seen_utc": "2026-12-22T06:33:46.038121+00:00"
+      "seen_utc": "2026-12-22T14:33:14.965179+00:00"
     },
     "2026p957734": {
       "public_id": "2026p957734",
@@ -23430,7 +23439,7 @@
       "eval_status": null,
       "depth_type": null,
       "reason": "prelim M3.4 < 3.7",
-      "seen_utc": "2026-12-22T06:33:46.038130+00:00"
+      "seen_utc": "2026-12-22T14:33:14.965187+00:00"
     },
     "2026p959005": {
       "public_id": "2026p959005",
@@ -23447,7 +23456,7 @@
       "eval_status": null,
       "depth_type": null,
       "reason": "prelim M2.0 < 3.7",
-      "seen_utc": "2026-12-22T06:33:46.038095+00:00"
+      "seen_utc": "2026-12-22T14:33:14.965156+00:00"
     }
   }
 }
